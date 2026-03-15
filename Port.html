@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Portfolio</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+overflow:hidden;
+background:#0f172a;
+color:white;
+}
+
+/* container horizontal */
+.container{
+display:flex;
+height:100vh;
+width:600vw;
+transition:transform 0.8s ease;
+}
+
+/* sections */
+.section{
+width:100vw;
+height:100vh;
+padding:80px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+}
+
+h1{
+font-size:60px;
+margin-bottom:20px;
+animation:fade 1s ease;
+}
+
+p{
+font-size:20px;
+max-width:600px;
+line-height:1.6;
+opacity:0.8;
+}
+
+/* navigation */
+.nav{
+position:fixed;
+top:20px;
+left:50%;
+transform:translateX(-50%);
+display:flex;
+gap:20px;
+z-index:100;
+}
+
+.nav button{
+background:white;
+border:none;
+padding:10px 20px;
+cursor:pointer;
+border-radius:20px;
+}
+
+/* sections colors */
+
+.home{background:#0f172a;}
+.about{background:#1e293b;}
+.skills{background:#334155;}
+.projects{background:#475569;}
+.experience{background:#64748b;}
+.contact{background:#0f172a;}
+
+/* animation */
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(30px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="nav">
+
+<button onclick="goTo(0)">Accueil</button>
+<button onclick="goTo(1)">À propos</button>
+<button onclick="goTo(2)">Compétences</button>
+<button onclick="goTo(3)">Projets</button>
+<button onclick="goTo(4)">Expérience</button>
+<button onclick="goTo(5)">Contact</button>
+
+</div>
+
+<div class="container" id="container">
+
+<section class="section home">
+
+<h1>Mon Portfolio</h1>
+
+<p>
+Bienvenue dans mon portfolio interactif.
+Faites défiler vers la droite pour découvrir mon parcours,
+mes projets et mes compétences.
+</p>
+
+</section>
+
+<section class="section about">
+
+<h1>À propos</h1>
+
+<p>
+Je suis passionnée par la création de contenus éducatifs,
+la pédagogie et l'innovation dans l'enseignement.
+Je développe des ressources numériques, des présentations
+et des projets pédagogiques interactifs.
+</p>
+
+</section>
+
+<section class="section skills">
+
+<h1>Compétences</h1>
+
+<p>
+
+• Création de contenus pédagogiques  
+• Présentations interactives  
+• Outils numériques éducatifs  
+• Recherche scientifique  
+• Communication scientifique  
+
+</p>
+
+</section>
+
+<section class="section projects">
+
+<h1>Projets</h1>
+
+<p>
+
+Projet 1 : Ressources pédagogiques numériques  
+Projet 2 : Présentations éducatives interactives  
+Projet 3 : Projets scientifiques et éducatifs  
+
+</p>
+
+</section>
+
+<section class="section experience">
+
+<h1>Expérience</h1>
+
+<p>
+
+Formation scientifique  
+Travaux pédagogiques  
+Participation à des projets éducatifs et scientifiques.
+
+</p>
+
+</section>
+
+<section class="section contact">
+
+<h1>Contact</h1>
+
+<p>
+
+Email : votre@email.com  
+LinkedIn : votre profil  
+Portfolio : votre site
+
+</p>
+
+</section>
+
+</div>
+
+<script>
+
+function goTo(index){
+
+const container = document.getElementById("container")
+
+container.style.transform = "translateX(-" + (index * 100) + "vw)"
+
+}
+
+</script>
+
+</body>
+</html>
